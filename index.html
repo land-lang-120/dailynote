@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0D0D0B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="DailyNote — Chaque jour, approprie-toi ton histoire.">
+  <title>DailyNote — Votre histoire, pour l'eternite</title>
+  <link rel="manifest" href="manifest.json?v=1">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=1">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading">
+    <div class="logo">📖</div>
+    <h1>DailyNote</h1>
+    <p>Chaque jour, approprie-toi ton histoire.</p>
+    <div class="bar"><div class="bar-fill"></div></div>
+  </div>
+
+  <div id="root"></div>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="bundle.js?v=5"></script>
+  <script>
+    function hideLoader() {
+      var loader = document.getElementById('loading');
+      if (!loader) return;
+      loader.classList.add('hide');
+      setTimeout(function() { if (loader.parentNode) loader.remove(); }, 500);
+    }
+    /* Event-driven: main.js dispatches 'dn-ready' once React has mounted */
+    window.addEventListener('dn-ready', hideLoader, { once: true });
+    /* Safety net: hide after 8s no matter what (e.g. JS error before mount) */
+    setTimeout(hideLoader, 8000);
+  </script>
+</body>
+</html>
